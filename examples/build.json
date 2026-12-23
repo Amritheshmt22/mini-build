@@ -1,0 +1,28 @@
+{
+  "targets": [
+    {
+      "name": "compile-main",
+      "inputs": ["src/main.c"],
+      "outputs": ["build/main.o"],
+      "command": "mkdir -p build && cc -c -o build/main.o src/main.c"
+    },
+    {
+      "name": "compile-util",
+      "inputs": ["src/util.c"],
+      "outputs": ["build/util.o"],
+      "command": "mkdir -p build && cc -c -o build/util.o src/util.c"
+    },
+    {
+      "name": "link",
+      "deps": ["compile-main", "compile-util"],
+      "outputs": ["build/app"],
+      "command": "cc -o build/app build/main.o build/util.o"
+    },
+    {
+      "name": "package",
+      "deps": ["link"],
+      "outputs": ["build/app.tar"],
+      "command": "tar -cf build/app.tar -C build app"
+    }
+  ]
+}
